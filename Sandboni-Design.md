@@ -1,3 +1,23 @@
+## Architecture
+
+### Design Principles
+* __Principle of Least Effort__  - Do the least amount of work to detect all change-related tests and coverage. This rule applies to the required amount of computational resources, execution time, design complexity, and functionality.
+* __Precautionary principle__ - When the system is unable to clearly identify a test as unrelated to the change, the system assumes that the test is related.
+* __Principle of Frictionless Integration__ - Design the system as a feature set that adds an ability to perform change-centric testing to the existing IDEs, build tools, SCM systems, and CI pipelines.
+* __Convention over configuration__ - Minimize the number of decisions a developer is required to make without losing the flexibility. 
+(This typically means that the system should rely on sensible defaults as much as possible, but offer a manual override for every default setting.)
+
+### Algorithm 
+![sandboni block diagram](https://github.com/jpmorganchase/sandboni-core/blob/master/doc/block-diagram.png)
+
+The above diagram is a high-level overview of the Sandboni architecture
+
+1. Get change scope, i.e., the files and line numbers that were changed in the specified SCM range.
+2. Analyze bytecode of project to find all relations inside the code
+3. Build a Change Dependency Graph (CDG) based on change scope and bytecode analysis
+4. Find related and disconnected tests by traversing through the CDG
+5. Execute them
+
 ## Analyzing parts
 
 1. The SCM identifies change scope between two revisions
