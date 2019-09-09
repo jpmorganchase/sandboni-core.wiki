@@ -36,20 +36,17 @@ Expected output:
 Expected output:
 ```text
 INFO: Tracked branch: refs/remotes/origin/master:master
-Sep 09, 2019 12:25:45 PM com.sandboni.core.scm.resolvers.RevisionResolver validate
 INFO: Resolved revision scope: AnyObjectId[46bb247edba1d5edb8eb6fa5a5c46ff225d2cb06] : AnyObjectId[0000000000000000000000000000000000000000]
 INFO: Found changes: com/sandboni/core/engine/Application.java:ADD:[10]
 com/sandboni/core/engine/Application.java:MODIFY:[32, 33, 34, 29, 30, 31]
 
-Sep 09, 2019 12:25:48 PM com.sandboni.core.engine.Application main
 INFO: Related tests to execute: {com.sandboni.core.engine.ApplicationTest=[testNoScmRepositorySystemProperty(), testNoScmFromSystemProperty(), testNoSystemProperties(), testNoScmToSystemProperty(), testNoLocationsSystemProperty(), testAllPropertiesAreMatched()]}
-Sep 09, 2019 12:25:48 PM com.sandboni.core.engine.Application main
 INFO: Disconnected tests to execute: {com.sandboni.core.engine.ApplicationTest=[testDisconnectedTest()], com.sandboni.core.engine.scenario.EmptyTest=[testNotIgnoredMethod()], Bookmarks List Display Grid=[Verify Date Added Sort works in Bookmark Page, Displays bookmarks and default actions in Bookmark page], Receive and process Cash Forecast messages of type cash management=[Cash Forecast should receive and process Cash Forecasts of type cash management, Cash Forecast should receive and generate offsets for updates to a previously submitted Cash Forecast of type cash management], Onboarding of Input Value Definitions=[Happy Path - Onboard to monitoring, query monitoring and publish updates to clients.]}
 ```
 Explanation of output:
 * `refs/remotes/origin/master:master` - repository branch is format `<remote_branch>:<local_branch>`
 * `LATEST_PUSH` - resolved commit to `46bb247edba1d5edb8eb6fa5a5c46ff225d2cb06` revision
 * `LOCAL_CHANGES_NOT_COMMITTED` - resolved commit to `0000000000000000000000000000000000000000` revision (empty tree for local changes)
-* `Found changes` - change scope between two revisions
+* `Found changes` - change scope between two revisions in format `<file_package>:<change_type>:[<changed_lines>]`
 * `Related tests to execute` - result map of related tests
 * `Disconnected tests to execute` - result map of disconnected tests. Disconnected tests are tests that sandboni cannot safely identify or tests that don't have relation to main codebase
