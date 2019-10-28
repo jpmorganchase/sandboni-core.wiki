@@ -11,8 +11,10 @@ Consequently, for a low penalty in time and compute resources, we can execute th
 time we derive a [`change code coverage`](/docs/sandboni-introduction#definitions). The stateless engine does not need 
 persistent stores, in-memory caches, and extensive synchronizations. This makes our task much easer and we can fully focus on the algorithm's complexities.
 
- ![](img/the-core.png)
-                                                                                                                                                                                                                                                                	|----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+  ![](img/visitors.png)
+
+|        	                      |                                                                                                                                                                                                                                                                          	|
+|----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | `TestClassVisitor`  | Links init/destroy methods annotated with standard JUnit annotations to the [`CDG`](/docs/sandboni-introduction#definitions)|
 | `SpringControllerClassVisitor`  |Links methods and variables annotated with Spring annotations| 
 | `JavaxControllerClassVisitor`|Links methods and variables annotated with Javax annotations|
