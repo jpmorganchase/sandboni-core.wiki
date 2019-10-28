@@ -12,8 +12,7 @@ time we derive a [`change code coverage`](/docs/sandboni-introduction#definition
 persistent stores, in-memory caches, and extensive synchronizations. This makes our task much easer and we can fully focus on the algorithm's complexities.
 
  ![](img/the-core.png)
-
-|        	                      |                                                                                                                                                                                                                                                                          	|
+                                                                                                                                                                                                                                                                	|
 |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | `Processor`                        |Placed at the heart of the engine, its the coordinator between the other parts - every interaction between other components happens through the Processor.|
 | `Context`                      |Shared information about the [`CDG`](/docs/sandboni-introduction#definitions)| 
@@ -24,3 +23,11 @@ persistent stores, in-memory caches, and extensive synchronizations. This makes 
 
 ---
 ---
+### <span style="color:#f09336">How the algorithm works?</span>
+Sandboni uses a static analysis of compiled JVM byte-code in order to build the [`CDG`](/docs/sandboni-introduction#definitions)
+
+#### What is static analysis?
+Static analysis, also called static code analysis, is a method of examining the code without executing the program. 
+It allows us to understand the code structure and its internal and external dependencies   
+
+![](sandboni-core.png)  
