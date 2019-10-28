@@ -10,3 +10,17 @@ build a [`CDG`](/docs/sandboni-introduction#definitions)  and detect [`change`](
 Consequently, for a low penalty in time and compute resources, we can execute the Sandboni filter just-in-time and every 
 time we derive a [`change code coverage`](/docs/sandboni-introduction#definitions). The stateless engine does not need 
 persistent stores, in-memory caches, and extensive synchronizations. This makes our task much easer and we can fully focus on the algorithm's complexities.
+
+ ![](img/the-core.png)
+
+|        	                      |                                                                                                                                                                                                                                                                          	|
+|----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
+| `Processor`                        |Placed at the heart of the engine, its the coordinator between the other parts - every interaction between other components happens through the Processor.|
+| `Context`                      |Shared information about the [`CDG`](/docs/sandboni-introduction#definitions)| 
+| `GitInterface`                   |The client API to the SCM inspector that we'll cover shortly. Supplies a change set details: what files were changed, change type - add, delete, rename/move, and line numbers | 
+| `Finder` |Finders build [`CDG`](/docs/sandboni-introduction#definitions). A Finder reads byte code or source files and creates incoming and outgoing links between nodes. For byte code files (i.e. *.class), nodes are interfaces, abstract classes, and their implementations, methods, and instance and class variables. Nodes constructed from source files are Cucumber feature and scenario names or HTTP URLs from Selenium tests.|
+| `Connector`                   |After Finders are done, Connectors enrich the [`CDG`](/docs/sandboni-introduction#definitions). Most of them create links between the main code and non-JUnit tests that byte code inspection could not identify. Some of them enrich the nodes with commit-level information.| 
+| `Builder`         | The keeper of [`CDG`](/docs/sandboni-introduction#definitions) - constructs the graph and coordinates all graph's operations|
+
+---
+---
