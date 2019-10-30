@@ -11,7 +11,7 @@ Consequently, for a low penalty in time and compute resources, we can execute th
 time we derive a [`change code coverage`](/docs/sandboni-introduction#definitions). The stateless engine does not need 
 persistent stores, in-memory caches, and extensive synchronizations. This makes our task much easer and we can fully focus on the algorithm's complexities.
 
-  ![](img/visitors.png)
+  ![](https://github.com/jpmorganchase/sandboni-core/blob/dev/doc/visitors.png)
 
 |        	                      |                                                                                                                                                                                                                                                                          	|
 |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
