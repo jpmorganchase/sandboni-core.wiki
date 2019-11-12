@@ -1,5 +1,3 @@
-## Analyzing parts
-
 1. The SCM identifies change scope between two revisions
 2. The engine analyzes bytecode and builds a CDG
 3. Processor finds related, disconnected tests by CDG
