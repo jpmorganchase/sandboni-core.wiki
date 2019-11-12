@@ -69,6 +69,16 @@ Visitors seamlessly integrate with
 ---
 ---
 ### <span style="color:#f09336">How the algorithm works?</span>
+![sandboni block diagram](https://github.com/jpmorganchase/sandboni-core/blob/master/doc/block-diagram.png)
+
+The above diagram is a high-level overview of the Sandboni architecture
+
+1. Get change scope, i.e., the files and line numbers that were changed in the specified SCM range.
+2. Analyze bytecode of project to find all relations inside the code
+3. Build a Change Dependency Graph (CDG) based on change scope and bytecode analysis
+4. Find related and disconnected tests by traversing through the CDG
+5. Execute them
+
 Sandboni uses a static analysis of compiled JVM byte-code in order to build the [`CDG`](/docs/sandboni-introduction#definitions)
 
 #### What is static analysis?
