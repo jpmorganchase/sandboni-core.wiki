@@ -2,7 +2,21 @@ Sandboni consists of a few parts:
   1. The SCM inspector that identifies changes between two SCM revisions or a revision and the "yet to be committed" code.    
   1. The engine that builds a [`Change Dependency Graph (CDG)`](/docs/sandboni-introduction#definitions) for the change set supplied by the Git inspector.  
   1. A series of plugins: Maven, Gradle, IntelliJ, Jules Global Library (JGL).  
- 
+
+### SCM
+Sandboni-SCM works with Git interface to get Change Scope
+
+* Finds appropriate RevisionId for 'FROM' and 'TO' constants [LATEST_PUSH, LATEST_COMMIT, LOCAL_CHANGES_NOT_COMMITTED]
+* Calls Git interface command to get Diff Entries list
+* Computes change scope
+
+#### Example of change scope
+> [INFO] Revision scope: FROM: 78bedf937f, TO: ed24728d09\
+> [INFO] Change scope:\
+> com/sandboni/core/GitDiff.java:ADD:[256, 257, 258, 259, 36, 260, 261, 262, 263, 264, 25, 252, 253, 254, 255]\
+> com/sandboni/core/GitDiff.java:MODIFY:[210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223]
+
+
 ### <span style="color:#f09336">The Engine</span>
 The Engine implements the first Sandboni design principle - [`Principle of Least Effort`](/docs/sandboni-introduction#design-principles)- by applying the static 
 JVM byte code analysis without actually executing it. This is an exceptionally efficient way to 
