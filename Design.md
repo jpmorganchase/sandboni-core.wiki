@@ -1,7 +1,8 @@
-Sandboni consists of a few parts: 
-  1. The SCM inspector that identifies changes between two SCM revisions or a revision and the "yet to be committed" code.    
-  1. The engine that builds a [`Change Dependency Graph (CDG)`](/docs/sandboni-introduction#definitions) for the change set supplied by the Git inspector.  
-  1. A series of plugins: Maven, Gradle, IntelliJ, Jules Global Library (JGL).  
+## Analyzing parts
+
+1. The SCM identifies change scope between two revisions
+2. The engine analyzes bytecode and builds a CDG
+3. Processor finds related, disconnected tests by CDG
 
 ### SCM
 Sandboni-SCM works with Git interface to get Change Scope
