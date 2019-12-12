@@ -10,7 +10,7 @@ Sandboni-SCM works with Git interface to get Change Scope
 * Computes change scope
 
 ### <span style="color:#f09336">The Engine</span>
-The Engine implements the first Sandboni design principle - [`Principle of Least Effort`](/docs/sandboni-core/wiki#design-principles)- by applying the static 
+The Engine implements the first Sandboni design principle - [`Principle of Least Effort`](/jpmorganchase/sandboni-core/wiki#design-principles)- by applying the static 
 JVM byte code analysis without actually executing it. This is an exceptionally efficient way to 
 build a [CDG](/jpmorganchase/sandboni-core/wiki#definitions)  and detect [change](/jpmorganchase/sandboni-core/wiki#definitions)-related tests. 
 Consequently, for a low penalty in time and compute resources, we can execute the Sandboni filter just-in-time and every 
@@ -37,7 +37,7 @@ persistent stores, in-memory caches, and extensive synchronizations. This makes 
   |        	                      |                                                                                                                                                                                                                                                                          	|
   |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
   | `CucumberFeatureFinder`  |Discovers Cucumber tests and links them to the [`CDG`](/docs/sandboni-introduction#definitions)|
-  | `ExplicitFinder`  |Following the [`Precautionary principle`](/docs/sandboni-introduction#design-principles), creates links between classes, methods, variables that were manually described.| 
+  | `ExplicitFinder`  |Following the [`Precautionary principle`](/jpmorganchase/sandboni-core/wiki#design-principles), creates links between classes, methods, variables that were manually described.| 
   | `BcelFinder`                   |Builds the [`CDG`](/docs/sandboni-introduction#definitions) and while doing so, links all tests that have been implemented by [JUnit](https://junit.org/junit5/). As the name suggests, we leverage [BCEL](http://commons.apache.org/proper/commons-bcel/) to read byte code and build relationships between entities.|
   | `JarFinder`    | Links test classes supplied in jar files on the classpath to the [`CDG`](/docs/sandboni-introduction#definitions) |
   
