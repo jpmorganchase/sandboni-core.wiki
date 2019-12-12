@@ -49,9 +49,9 @@ persistent stores, in-memory caches, and extensive synchronizations. This makes 
    |        	                      |                                                                                                                                                                                                                                                                          	|
    |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
    | `PartContainerConnector`  | Creates a supporting vertex that represents the container (the app) where all other nodes reside. It's used to identify disconnected tests - those that we could not safely identify as not related to  the change. |
-   | `HttpTemplateConnector`  |Adds tests that interact with main code base via HTTP APIs to the [`CDG`](/docs/sandboni-introduction#definitions| 
-   | `CucumberJavaConnector`|Adds tests that implement Cucumber features to the [`CDG`](/docs/sandboni-introduction#definitions|
-   | `JsonConnector`|Adds Selenium tests to the [`CDG`](/docs/sandboni-introduction#definitions. Relies on [`Seloni`](/docs/seloni) pre-processing.|
+   | `HttpTemplateConnector`  |Adds tests that interact with main code base via HTTP APIs to the [`CDG`](/docs/sandboni-introduction#definitions)|
+   | `CucumberJavaConnector`|Adds tests that implement Cucumber features to the [`CDG`](/docs/sandboni-introduction#definitions)|
+   | `JsonConnector`|Adds Selenium tests to the [`CDG`](/docs/sandboni-introduction#definitions). Relies on [`Seloni`](/docs/seloni) pre-processing.|
    | `JiraConnector`| Enriches each node with the Jira ID against which the last node change was made. For ex., if method A was modified 3 times against Jira 1,2,3 in that order, the node that represents the method A will contain metadata that describes Jira 3|
    
 ---
