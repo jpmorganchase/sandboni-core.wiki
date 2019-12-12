@@ -22,11 +22,11 @@ persistent stores, in-memory caches, and extensive synchronizations. This makes 
 |        	                      |                                                                                                                                                                                                                                                                          	|
 |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
 | `Processor`                        |Placed at the heart of the engine, its the coordinator between the other parts - every interaction between other components happens through the Processor.|
-| `Context`                      |Shared information about the [`CDG`](/docs/sandboni-introduction#definitions)| 
+| `Context`                      |Shared information about the [`CDG`](/jpmorganchase/sandboni-core/wiki#design-principles)| 
 | `GitInterface`                   |The client API to the SCM inspector that we'll cover shortly. Supplies a change set details: what files were changed, change type - add, delete, rename/move, and line numbers | 
-| `Finder` |Finders build [`CDG`](/docs/sandboni-introduction#definitions). A Finder reads byte code or source files and creates incoming and outgoing links between nodes. For byte code files (i.e. *.class), nodes are interfaces, abstract classes, and their implementations, methods, and instance and class variables. Nodes constructed from source files are Cucumber feature and scenario names or HTTP URLs from Selenium tests.|
-| `Connector`                   |After Finders are done, Connectors enrich the [`CDG`](/docs/sandboni-introduction#definitions). Most of them create links between the main code and non-JUnit tests that byte code inspection could not identify. Some of them enrich the nodes with commit-level information.| 
-| `Builder`         | The keeper of [`CDG`](/docs/sandboni-introduction#definitions) - constructs the graph and coordinates all graph's operations|
+| `Finder` |Finders build [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions). A Finder reads byte code or source files and creates incoming and outgoing links between nodes. For byte code files (i.e. *.class), nodes are interfaces, abstract classes, and their implementations, methods, and instance and class variables. Nodes constructed from source files are Cucumber feature and scenario names or HTTP URLs from Selenium tests.|
+| `Connector`                   |After Finders are done, Connectors enrich the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions). Most of them create links between the main code and non-JUnit tests that byte code inspection could not identify. Some of them enrich the nodes with commit-level information.| 
+| `Builder`         | The keeper of [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions) - constructs the graph and coordinates all graph's operations|
 
 ---
 ---
@@ -36,10 +36,10 @@ persistent stores, in-memory caches, and extensive synchronizations. This makes 
   
   |        	                      |                                                                                                                                                                                                                                                                          	|
   |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-  | `CucumberFeatureFinder`  |Discovers Cucumber tests and links them to the [`CDG`](/docs/sandboni-introduction#definitions)|
+  | `CucumberFeatureFinder`  |Discovers Cucumber tests and links them to the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions)|
   | `ExplicitFinder`  |Following the [`Precautionary principle`](/jpmorganchase/sandboni-core/wiki#design-principles), creates links between classes, methods, variables that were manually described.| 
-  | `BcelFinder`                   |Builds the [`CDG`](/docs/sandboni-introduction#definitions) and while doing so, links all tests that have been implemented by [JUnit](https://junit.org/junit5/). As the name suggests, we leverage [BCEL](http://commons.apache.org/proper/commons-bcel/) to read byte code and build relationships between entities.|
-  | `JarFinder`    | Links test classes supplied in jar files on the classpath to the [`CDG`](/docs/sandboni-introduction#definitions) |
+  | `BcelFinder`                   |Builds the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions) and while doing so, links all tests that have been implemented by [JUnit](https://junit.org/junit5/). As the name suggests, we leverage [BCEL](http://commons.apache.org/proper/commons-bcel/) to read byte code and build relationships between entities.|
+  | `JarFinder`    | Links test classes supplied in jar files on the classpath to the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions) |
   
   
 #### <span style="color:#f09336">Connectors</span>
@@ -49,15 +49,15 @@ persistent stores, in-memory caches, and extensive synchronizations. This makes 
    |        	                      |                                                                                                                                                                                                                                                                          	|
    |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
    | `PartContainerConnector`  | Creates a supporting vertex that represents the container (the app) where all other nodes reside. It's used to identify disconnected tests - those that we could not safely identify as not related to  the change. |
-   | `HttpTemplateConnector`  |Adds tests that interact with main code base via HTTP APIs to the [`CDG`](/docs/sandboni-introduction#definitions)|
-   | `CucumberJavaConnector`|Adds tests that implement Cucumber features to the [`CDG`](/docs/sandboni-introduction#definitions)|
-   | `JsonConnector`|Adds Selenium tests to the [`CDG`](/docs/sandboni-introduction#definitions). Relies on [`Seloni`](/docs/seloni) pre-processing.|
+   | `HttpTemplateConnector`  |Adds tests that interact with main code base via HTTP APIs to the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions)|
+   | `CucumberJavaConnector`|Adds tests that implement Cucumber features to the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions)|
+   | `JsonConnector`|Adds Selenium tests to the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions). Relies on [`Seloni`](/docs/seloni) pre-processing.|
    | `JiraConnector`| Enriches each node with the Jira ID against which the last node change was made. For ex., if method A was modified 3 times against Jira 1,2,3 in that order, the node that represents the method A will contain metadata that describes Jira 3|
    
 ---
 ---
 #### <span style="color:#f09336">Visitors</span>
-Finders use visitors to construct a [`CDG`](/docs/sandboni-introduction#definitions).
+Finders use visitors to construct a [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions).
 Visitors seamlessly integrate with 
 [BCEL](http://commons.apache.org/proper/commons-bcel/) to traverse and analyze the class files contents. Each class visitor delegates work to one or more method visitors. The key class visitors are:
 
@@ -65,7 +65,7 @@ Visitors seamlessly integrate with
 
 |        	                      |                                                                                                                                                                                                                                                                          	|
 |----------------                 |:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	|
-| `TestClassVisitor`  | Links init/destroy methods annotated with standard JUnit annotations to the [`CDG`](/docs/sandboni-introduction#definitions)|
+| `TestClassVisitor`  | Links init/destroy methods annotated with standard JUnit annotations to the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions)|
 | `SpringControllerClassVisitor`  |Links methods and variables annotated with Spring annotations| 
 | `JavaxControllerClassVisitor`|Links methods and variables annotated with Javax annotations|
 | `AffectedClassVisitor`|Simply delegates class changes to the method visitor|
@@ -85,7 +85,7 @@ The above diagram is a high-level overview of the Sandboni architecture
 4. Find related and disconnected tests by traversing through the CDG
 5. Execute them
 
-Sandboni uses a static analysis of compiled JVM byte-code in order to build the [`CDG`](/docs/sandboni-introduction#definitions)
+Sandboni uses a static analysis of compiled JVM byte-code in order to build the [`CDG`](/jpmorganchase/sandboni-core/wiki#definitions)
 
 #### What is static analysis?
 Static analysis, also called static code analysis, is a method of examining the code without executing the program. 
