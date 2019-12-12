@@ -12,10 +12,10 @@ Sandboni-SCM works with Git interface to get Change Scope
 ### <span style="color:#f09336">The Engine</span>
 The Engine implements the first Sandboni design principle - [`Principle of Least Effort`](/docs/sandboni-core/wiki#design-principles)- by applying the static 
 JVM byte code analysis without actually executing it. This is an exceptionally efficient way to 
-build a [`CDG`](/sandboni-core/wiki#definitions)  and detect [`change`](/sandboni-core/wiki#definitions)-related tests. 
+build a [CDG](/jpmorganchase/sandboni-core/wiki#definitions)  and detect [change](/jpmorganchase/sandboni-core/wiki#definitions)-related tests. 
 Consequently, for a low penalty in time and compute resources, we can execute the Sandboni filter just-in-time and every 
-time we derive a [`change code coverage`](/docs/sandboni-core/wiki#definitions). The stateless engine does not need 
-persistent stores, in-memory caches, and extensive synchronizations. This makes our task much easer and we can fully focus on the algorithm's complexities.
+time we derive a [change code coverage](/jpmorganchase/sandboni-core/wiki#definitions). The stateless engine does not need 
+persistent stores, in-memory caches, and extensive synchronizations. This makes our task much easier and we can fully focus on the algorithm's complexities.
 
  ![](https://github.com/jpmorganchase/sandboni-core/blob/dev/doc/the-core.png)
 
